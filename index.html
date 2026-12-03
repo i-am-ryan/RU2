@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>For Rufaro 🌸</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#e8478b;--rose:#f27aa8;--blush:#ffd9e6;--soft:#fff3f7;--ink:#6b2342}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:radial-gradient(120% 90% at 50% 0%,#fff 30%,var(--soft) 70%,#ffe6ef 100%);color:var(--ink);font-family:'Jost',sans-serif;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+main{position:relative;z-index:2;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:max(22px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom));text-align:center}
+.eyebrow{font-size:.72rem;letter-spacing:.42em;text-transform:uppercase;color:var(--pink);opacity:0;animation:up 1.2s .2s forwards}
+h1{font-family:'Pinyon Script',cursive;font-weight:400;font-size:clamp(2.6rem,10vw,5rem);color:var(--pink);line-height:1.1;margin:.1em 0 0;opacity:0;animation:up 1.2s .5s forwards}
+.stage{width:min(88vw,430px,52vh);aspect-ratio:400/500;margin:6px 0 4px;cursor:pointer;touch-action:manipulation}
+.stage svg{width:100%;height:100%;overflow:visible;display:block}
+.f{transform-box:fill-box;transform-origin:50% 50%;transform:scale(0) rotate(-25deg);animation:bloom 1.4s cubic-bezier(.2,.9,.25,1.2) forwards}
+.st{stroke-dasharray:420;stroke-dashoffset:420;animation:grow 1.2s ease-out forwards}
+.lf{transform-box:fill-box;transform-origin:0% 100%;transform:scale(0);animation:bloom 1s ease-out forwards}
+.wrap,.bow{opacity:0;animation:fade 1.2s 2.4s forwards}
+.sway{transform-origin:200px 420px;animation:sway 6s 3.6s ease-in-out infinite}
+.sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.15rem,4.4vw,1.55rem);max-width:30ch;line-height:1.45;opacity:0;animation:up 1.4s 3.2s forwards}
+.sub b{font-weight:500;color:var(--pink)}
+.lol{display:block;margin-top:.5em;font-family:'Jost',sans-serif;font-style:normal;font-size:.8em;color:var(--rose)}
+.hint{margin-top:10px;font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;opacity:0;animation:fade 1s 4.2s forwards;color:var(--rose)}
+@keyframes bloom{to{transform:scale(1) rotate(0)}}
+@keyframes grow{to{stroke-dashoffset:0}}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fade{to{opacity:1}}
+@keyframes sway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
+@media(max-height:640px){.stage{width:min(70vw,52vh)}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important}}
+</style></head><body>
+<canvas id="fx"></canvas>
+<main>
+  <p class="eyebrow">just because</p>
+  <h1>For you, Rufaro</h1>
+  <div class="stage" id="stage"><svg id="svg" viewBox="0 0 400 500" aria-label="A bouquet of pink flowers"></svg></div>
+  <p class="sub">No reason, no occasion. I just like you, a lot. <b>I love you</b> 🌸<span class="lol">lol add this to your flower shop 😂💐</span></p>
+  <p class="hint">tap the flowers</p>
+</main>
+<script>
+(function(){
+var NS='http://www.w3.org/2000/svg',svg=document.getElementById('svg');
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e}
+// defs
+var d=el('defs',{});
+function grad(id,c1,c2){var g=el('radialGradient',{id:id,cx:'50%',cy:'35%',r:'70%'},d);el('stop',{offset:'0','stop-color':c1},g);el('stop',{offset:'1','stop-color':c2},g)}
+grad('gA','#ffc2d8','#ee5b95');grad('gB','#ffdbe8','#f68bb3');grad('gC','#fff0f5','#f7a6c4');grad('gD','#ff9cc2','#d93a82');
+var lg=el('linearGradient',{id:'gP',x1:0,y1:0,x2:0,y2:1},d);el('stop',{offset:0,'stop-color':'#fff'},lg);el('stop',{offset:1,'stop-color':'#ffd0e1'},lg);
+var G=el('g',{class:'sway'});
+// stems
+var flowers=[ // x,y,r,type,grad
+ [200,150,62,'rose','gA'],[118,200,52,'peony','gB'],[285,196,54,'peony','gC'],
+ [70,290,40,'rose','gD'],[332,290,40,'rose','gA'],[160,95,36,'daisy','gC'],
+ [248,98,38,'daisy','gB'],[205,250,48,'rose','gD'],[130,305,38,'peony','gC'],[275,305,40,'daisy','gB'],
+ [48,215,26,'bud','gD'],[352,214,26,'bud','gD']];
+var gs=el('g',{},G),i;
+// leaves first
+[[-60,300,-40],[-30,330,-60],[70,300,40],[40,330,60],[0,260,-15],[0,260,15]].forEach(function(l,k){
+ var x=200+l[0],y=l[1],a=l[2];
+ var lg2=el('g',{transform:'translate('+x+','+y+') rotate('+(a>0?a+25:a-25)+') scale(1.1)'},gs);
+ el('path',{d:'M0 0C14 -26 14 -62 0 -92C-14 -62 -14 -26 0 0Z',fill:k%2?'#7fb58a':'#93c79c',class:'lf',style:'animation-delay:'+(.6+k*.1)+'s'},lg2)});
+flowers.forEach(function(f,k){
+ var p='M200 420 Q '+((200+f[0])/2+(k%2?-8:8))+' '+((420+f[1])/2)+' '+f[0]+' '+(f[1]+f[2]*.6);
+ el('path',{d:p,stroke:'#6fa77c','stroke-width':3.2,fill:'none','stroke-linecap':'round',class:'st',style:'animation-delay:'+(.1+k*.07)+'s'},gs)});
+// wrap paper
+var w=el('g',{class:'wrap'},G);
+el('path',{d:'M92 300 L308 300 L226 478 Q200 490 174 478 Z',fill:'url(#gP)',stroke:'#f6bcd1','stroke-width':1.5,'stroke-linejoin':'round'},w);
+el('path',{d:'M92 300 Q200 340 308 300 L300 312 Q200 352 100 312Z',fill:'#ffc0d6',opacity:.75},w);
+el('path',{d:'M150 330 L186 478 M250 330 L214 478',stroke:'#f6bcd1','stroke-width':1.2,fill:'none',opacity:.8},w);
+// flowers
+function petals(g,n,r,w,h,fill,rot,off){for(var j=0;j<n;j++){var a=rot+j*360/n;el('ellipse',{cx:0,cy:-off,rx:w,ry:h,fill:fill,stroke:'rgba(190,40,100,.22)','stroke-width':.8,transform:'rotate('+a+')'},g)}}
+flowers.forEach(function(f,k){
+ var x=f[0],y=f[1],r=f[2],t=f[3],fi='url(#'+f[4]+')';
+ var o=el('g',{transform:'translate('+x+','+y+')'},G);
+ var g=el('g',{class:'f',style:'animation-delay:'+(1.0+k*.13)+'s'},o);
+ if(t==='rose'){
+  petals(g,7,r,r*.42,r*.62,fi,10,r*.52);
+  petals(g,6,r,r*.36,r*.52,fi,40,r*.36);
+  petals(g,5,r,r*.3,r*.42,fi,0,r*.22);
+  el('circle',{r:r*.26,fill:fi,stroke:'rgba(190,40,100,.3)','stroke-width':1},g);
+  el('path',{d:'M0 0m-'+r*.18+' 0a'+r*.18+' '+r*.18+' 0 1 1 '+r*.3+' '+r*.1+'a'+r*.1+' '+r*.1+' 0 1 1 -'+r*.14+' -'+r*.14,fill:'none',stroke:'rgba(160,30,90,.5)','stroke-width':1.4,'stroke-linecap':'round'},g);
+ }else if(t==='peony'){
+  petals(g,9,r,r*.36,r*.58,fi,0,r*.55);
+  petals(g,8,r,r*.32,r*.5,fi,20,r*.4);
+  petals(g,7,r,r*.28,r*.42,fi,8,r*.27);
+  petals(g,6,r,r*.22,r*.3,fi,30,r*.14);
+  el('circle',{r:r*.1,fill:'#ffe08a'},g);
+ }else if(t==='daisy'){
+  petals(g,12,r,r*.14,r*.46,'#fff',0,r*.5);
+  petals(g,12,r,r*.12,r*.4,'#ffe3ee',15,r*.46);
+  el('circle',{r:r*.2,fill:'#f7c948',stroke:'#e6a82a','stroke-width':1},g);
+  el('circle',{r:r*.08,fill:'#fff3b0',cx:-r*.05,cy:-r*.05},g);
+ }else{
+  petals(g,5,r,r*.4,r*.6,fi,0,r*.4);
+  el('circle',{r:r*.22,fill:'#f9a8c6'},g);
+ }
+ o.dataset.x=x;o.dataset.y=y;o.dataset.r=r;
+});
+// bow
+var b=el('g',{class:'bow',transform:'translate(200,405)'},G);
+el('path',{d:'M0 0C-20 -34 -62 -26 -58 4C-54 30 -20 20 0 0Z',fill:'#ee5b95'},b);
+el('path',{d:'M0 0C20 -34 62 -26 58 4C54 30 20 20 0 0Z',fill:'#f27aa8'},b);
+el('path',{d:'M0 6C-14 30 -22 56 -34 78L-14 70L-6 90Z',fill:'#e8478b'},b);
+el('path',{d:'M0 6C14 30 22 56 34 78L14 70L6 90Z',fill:'#f27aa8'},b);
+el('ellipse',{cx:0,cy:2,rx:12,ry:10,fill:'#d93a82'},b);
+
+// particles
+var cv=document.getElementById('fx'),c=cv.getContext('2d'),W,H,dpr=Math.min(window.devicePixelRatio||1,2),P=[];
+function rs(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;c.setTransform(dpr,0,0,dpr,0,0)}rs();addEventListener('resize',rs);
+var small=W<600,MAX=small?26:48;
+function np(x,y,burst){var heart=Math.random()<.45;return{x:x!=null?x:Math.random()*W,y:y!=null?y:-20,s:6+Math.random()*(burst?12:10),vx:burst?(Math.random()-.5)*7:(Math.random()-.5)*.5,vy:burst?-2-Math.random()*5:.5+Math.random()*.9,r:Math.random()*6.28,vr:(Math.random()-.5)*.05,h:heart,c:['#f27aa8','#ffb3cd','#e8478b','#ffd0e1'][Math.random()*4|0],life:burst?1:0,burst:!!burst}}
+for(var q=0;q<MAX;q++){var p=np();p.y=Math.random()*H;P.push(p)}
+function heart(s){c.beginPath();c.moveTo(0,s*.3);c.bezierCurveTo(-s,-s*.5,-s*.5,-s,0,-s*.35);c.bezierCurveTo(s*.5,-s,s,-s*.5,0,s*.3);c.fill()}
+var run=true;document.addEventListener('visibilitychange',function(){run=!document.hidden;if(run)tick()});
+function tick(){if(!run)return;c.clearRect(0,0,W,H);
+ for(var j=P.length-1;j>=0;j--){var p=P[j];
+  p.x+=p.vx+Math.sin(p.y/60+p.r)*.3;p.y+=p.vy;p.r+=p.vr;
+  if(p.burst){p.vy+=.12;p.vx*=.99;p.life-=.006;if(p.life<=0){P.splice(j,1);continue}}
+  else if(p.y>H+20){p.y=-20;p.x=Math.random()*W}
+  c.save();c.globalAlpha=p.burst?Math.max(p.life,0):.75;c.translate(p.x,p.y);c.rotate(p.r);c.fillStyle=p.c;
+  if(p.h)heart(p.s);else{c.beginPath();c.ellipse(0,0,p.s*.55,p.s*.9,0,0,6.28);c.fill()}
+  c.restore()}
+ requestAnimationFrame(tick)}
+tick();
+document.getElementById('stage').addEventListener('click',function(e){
+ for(var n=0;n<(small?22:36);n++)P.push(np(e.clientX,e.clientY,true));
+ var t=e.target.closest&&e.target.closest('.f');if(t){t.animate([{transform:'scale(1)'},{transform:'scale(1.15) rotate(6deg)'},{transform:'scale(1)'}],{duration:500,easing:'ease-out'})}
+});
+})();
+</script>
+</body></html>
